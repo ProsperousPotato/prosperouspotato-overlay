@@ -39,6 +39,7 @@ IUSE="
 	encode decode net remoting +terminal game
 	debug
 	suid
+	qtarcan
 	X
 "
 
@@ -50,6 +51,7 @@ REQUIRED_USE="
 	headless? ( egl-dri )
 	simd-aligned? ( simd )
 	xwayland? ( wayland )
+	libseat? ( wayland )
 "
 
 RDEPEND="
@@ -73,6 +75,7 @@ RDEPEND="
 	v4l? ( media-video/v4l2loopback )
 	vlc? ( || ( media-video/vlc media-libs/libvlc ) )
 	vnc? ( net-libs/libvncserver )
+	qtarcan? ( gui-arcan/qtarcan )
 	wayland? ( media-libs/harfbuzz[icu] dev-libs/wayland-protocols dev-libs/wayland )
 	xkb? ( x11-libs/libxkbcommon )
 	X? ( arcan-stuff/Xarcan )

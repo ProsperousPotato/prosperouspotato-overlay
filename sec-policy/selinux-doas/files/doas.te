@@ -1,0 +1,19 @@
+policy_module(doas)
+
+## <desc>
+##	<p>
+##	Determine whether the user application exec
+##	domain attribute should be respected for doas
+##	access. If not enabled, only user domains
+##	themselves may use doas.
+##	</p>
+## </desc>
+gen_tunable(doas_allow_user_exec_domains, false)
+
+########################################
+#
+# Declarations
+attribute doasdomain;
+
+type doas_exec_t;
+application_executable_file(doas_exec_t)

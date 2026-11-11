@@ -18,14 +18,15 @@ REQUIRED_USE="|| ( init su login )"
 LICENSE="MIT"
 SLOT="0"
 
-DEPEND=""
+DEPEND="
+"
 
-RDEPEND="${DEPEND}
+BDEPEND="${DEPEND}
 	selinux? ( sys-libs/libselinux )
-	init? ( !sys-apps/sysvinit )
+	login? ( !sys-apps/shadow[login] )
 	su? ( !sys-apps/shadow[su] !sys-apps/util-linux[su] )
 	static? ( virtual/libcrypt[static-libs] )
-	login? ( !sys-apps/shadow[login] )
+	init? ( !sys-apps/sysvinit )
 "
 
 zbase_bin() {
@@ -37,11 +38,17 @@ zbase_bin() {
 }
 
 src_compile() {
-	if use static; then
-		emake CFLAGS="${CFLAGS} -static" LDFLAGS="${LDFLAGS} -s -static" BIN="$(zbase_bin)"
-	else
-		emake CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS} -s" BIN="$(zbase_bin)"
+	SELINUX=0
+	if use selinux; then
+		SELINUX=1
 	fi
+
+	if use static; then
+		CFLAGS+=" -static"
+		LDFLAGS+=" -static"
+	fi
+
+	emake CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS} -s" BIN="$(zbase_bin)" SELINUX=${SELINUX}
 }
 
 src_install() {

@@ -15,7 +15,7 @@ VIRTUALX_REQUIRED="manual"
 WASI_SDK_VER=34.0
 WASI_SDK_LLVM_VER=23
 
-inherit check-reqs desktop flag-o-matic gnome2-utils linux-info llvm-r1 multiprocessing \
+inherit check-reqs desktop flag-o-matic gnome2-utils linux-info llvm-r2 multiprocessing \
 	optfeature pax-utils python-any-r1 readme.gentoo-r1 rust toolchain-funcs virtualx xdg
 
 DESCRIPTION="An extensible and keyboard-focused web browser"
@@ -579,20 +579,16 @@ src_configure() {
 		--disable-crashreporter \
 		--disable-disk-remnant-avoidance \
 		--disable-geckodriver \
-		--disable-necko-wifi \
 		--disable-legacy-profile-creation \
 		--disable-parental-controls \
 		--disable-updater \
 		--enable-strip \
-		--enable-sandbox \
 		--disable-wmf \
-		--disable-debug \
 		--enable-negotiateauth \
 		--enable-new-pass-manager \
 		--enable-official-branding \
 		--enable-packed-relative-relocs \
 		--enable-release \
-		--disable-dmd \
 		--enable-system-policies \
 		--host="${CBUILD:-${CHOST}}" \
 		--libdir="${EPREFIX}/usr/$(get_libdir)" \
@@ -611,13 +607,8 @@ src_configure() {
 		--enable-ffmpeg \
 		--enable-jit \
 		--enable-raw \
-		--disable-debug \
-		--disable-debug-symbols \
-		--disable-debug-js-modules \
-		--disable-tests \
-		--disable-rust-tests \
 		--enable-rust-simd \
-		--enable-wasm-simd \
+		--enable-jit-simd \
 		--with-toolchain-prefix="${CHOST}-" \
 		--with-unsigned-addon-scopes=app,system
 

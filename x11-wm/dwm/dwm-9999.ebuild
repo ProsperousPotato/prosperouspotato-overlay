@@ -9,7 +9,7 @@ DESCRIPTION="a dynamic window manager for X11"
 HOMEPAGE="https://dwm.suckless.org/"
 
 EGIT_REPO_URI="https://git.adamsucks.me/${PN}"
-IUSE="desktop"
+IUSE="desktop +libinput"
 
 LICENSE="MIT"
 SLOT="0"
@@ -19,6 +19,7 @@ RDEPEND="
 	x11-libs/libX11
 	x11-libs/libxcb
 	x11-libs/libXinerama
+	!libinput? ( x11-drivers/xf86-input-keyboard x11-drivers/xf86-input-mouse )
 	desktop? (
 		x11-terms/st
 		x11-misc/dmenu
