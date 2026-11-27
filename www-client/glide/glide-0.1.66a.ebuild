@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LLVM_COMPAT=( 22 )
+LLVM_COMPAT=( 22 23 )
 
 RUST_NEEDS_LLVM=1
 RUST_MIN_VER=1.90.0
@@ -320,7 +320,7 @@ pkg_setup() {
 		fi
 
 		check-reqs_pkg_setup
-		llvm-r1_pkg_setup
+		llvm-r2_pkg_setup
 		rust_pkg_setup
 		python-any-r1_pkg_setup
 
@@ -406,6 +406,7 @@ src_prepare() {
 
 	# Rename from glide-debug to glide
 	sed -i 's/glide-debug/glide/' "${S}/mozconfig" || die
+	sed -i 's/enable-pulseaudio/disable-pulseaudio/' "${S}/mozconfig" || die
 
 	# Make cargo respect MAKEOPTS
 	export CARGO_BUILD_JOBS="$(makeopts_jobs)"
@@ -596,7 +597,6 @@ src_configure() {
 		--with-system-ffi \
 		--with-system-gbm \
 		--with-system-libdrm \
-		--with-system-nspr \
 		--with-system-nss \
 		--with-system-pixman \
 		--with-system-zlib \
