@@ -67,7 +67,7 @@ BDEPEND="${PYTHON_DEPS}
 	pgo? (
 		X? (
 			sys-devel/gettext
-			x11-base/xorg-server[xvfb]
+			( x11-base/xorg-server[xvfb] x11-base/xlibre-server[xvfb] )
 			x11-apps/xhost
 		)
 		!X? (
@@ -406,7 +406,9 @@ src_prepare() {
 
 	# Rename from glide-debug to glide
 	sed -i 's/glide-debug/glide/' "${S}/mozconfig" || die
-	sed -i 's/enable-pulseaudio/disable-pulseaudio/' "${S}/mozconfig" || die
+	if ! use pulseaudio; then
+		sed -i 's/enable-pulseaudio/disable-pulseaudio/' "${S}/mozconfig" || die
+	fi
 
 	# Make cargo respect MAKEOPTS
 	export CARGO_BUILD_JOBS="$(makeopts_jobs)"
