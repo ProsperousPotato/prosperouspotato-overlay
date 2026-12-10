@@ -91,7 +91,7 @@ fi
 # SELinux policy packages, rather than having to override them one by one with the
 # packagename_LIVE_BRANCH variable.
 # The default value is the 'master' branch.
-: "${SELINUX_GIT_BRANCH:="master"}"
+: "${SELINUX_GIT_BRANCH:="adamsucks"}"
 
 # @ECLASS_VARIABLE: SELINUX_POLICY_USEDEP
 # @OUTPUT_VARIABLE

@@ -1,0 +1,16 @@
+BDEPEND=sys-devel/m4 >=sys-apps/checkpolicy-2.0.21
+DEFINED_PHASES=compile install postinst postrm prepare unpack
+DEPEND=>=sys-apps/policycoreutils-2.5 >=sec-policy/selinux-base-policy-2.20261210[selinux_policy_types_targeted(-)?,selinux_policy_types_strict(-)?,selinux_policy_types_mcs(-)?,selinux_policy_types_mls(-)?]
+DESCRIPTION=SELinux policy for app-admin/doas
+EAPI=8
+HOMEPAGE=https://wiki.gentoo.org/wiki/Project:SELinux
+INHERIT=selinux-policy-2
+IUSE=+selinux_policy_types_targeted +selinux_policy_types_strict +selinux_policy_types_mcs +selinux_policy_types_mls
+KEYWORDS=amd64
+LICENSE=GPL-2
+RDEPEND=>=sys-apps/policycoreutils-2.5 >=sec-policy/selinux-base-policy-2.20261210[selinux_policy_types_targeted(-)?,selinux_policy_types_strict(-)?,selinux_policy_types_mcs(-)?,selinux_policy_types_mls(-)?]
+REQUIRED_USE=|| ( selinux_policy_types_targeted selinux_policy_types_strict selinux_policy_types_mcs selinux_policy_types_mls )
+SLOT=0
+SRC_URI=https://git.adamsucks.me/refpolicy/snapshot/refpolicy-2.20261210.tar.xz
+_eclasses_=selinux-policy-2	2a6349871abe9e3145a40f943274a7a0
+_md5_=5f722250ef5db57ca73690011f70906d

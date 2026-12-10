@@ -12,8 +12,8 @@ DESCRIPTION="Gentoo base policy for SELinux"
 HOMEPAGE="https://wiki.gentoo.org/wiki/Project:SELinux"
 
 if [[ "${PV}" = 9999* ]]; then
-	EGIT_REPO_URI="${SELINUX_GIT_REPO:-https://anongit.gentoo.org/git/proj/hardened-refpolicy.git}"
-	EGIT_BRANCH="${SELINUX_GIT_BRANCH:-master}"
+	EGIT_REPO_URI="${SELINUX_GIT_REPO:-https://git.adamsucks.me/refpolicy}"
+	EGIT_BRANCH="${SELINUX_GIT_BRANCH:-adamsucks}"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/refpolicy"
 
 	inherit git-r3
@@ -45,12 +45,6 @@ BDEPEND="
 "
 
 src_prepare() {
-	if [[ "${PV}" != 9999* ]]; then
-		cd "${WORKDIR}" || die
-		einfo "Applying SELinux policy updates... "
-		eapply -p0 "${WORKDIR}/0001-full-patch-against-stable-release.patch"
-	fi
-
 	cd "${S}" || die
 	eapply_user
 

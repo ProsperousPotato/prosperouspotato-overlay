@@ -1,0 +1,15 @@
+BDEPEND=sys-apps/checkpolicy sys-devel/m4
+DEFINED_PHASES=compile install postinst prepare
+DEPEND=~sec-policy/selinux-base-2.20261210[selinux_policy_types_targeted?,selinux_policy_types_strict?,selinux_policy_types_mcs?,selinux_policy_types_mls?,systemd?]
+DESCRIPTION=SELinux policy for core modules
+EAPI=8
+HOMEPAGE=https://wiki.gentoo.org/wiki/Project:SELinux
+IUSE=systemd +unconfined +selinux_policy_types_targeted +selinux_policy_types_strict +selinux_policy_types_mcs +selinux_policy_types_mls
+KEYWORDS=amd64 arm arm64 ~riscv x86
+LICENSE=GPL-2
+PDEPEND=unconfined? ( sec-policy/selinux-unconfined )
+RDEPEND=~sec-policy/selinux-base-2.20261210[selinux_policy_types_targeted?,selinux_policy_types_strict?,selinux_policy_types_mcs?,selinux_policy_types_mls?,systemd?]
+REQUIRED_USE=|| ( selinux_policy_types_targeted selinux_policy_types_strict selinux_policy_types_mcs selinux_policy_types_mls ) selinux_policy_types_targeted? ( unconfined )
+SLOT=0
+SRC_URI=https://git.adamsucks.me/refpolicy/snapshot/refpolicy-2.20261210.tar.xz
+_md5_=aba36847bf8dc6bfade02cbc49f46519

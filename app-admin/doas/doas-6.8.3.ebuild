@@ -22,7 +22,7 @@ RESTRICT="mirror"
 BDEPEND="app-alternatives/yacc"
 RDEPEND="pam? ( sys-libs/pam )
 	!pam? ( virtual/libcrypt:= )
-	selinux? ( sys-libs/libselinux )"
+	selinux? ( sys-libs/libselinux sec-policy/selinux-doas )"
 DEPEND="${RDEPEND}"
 
 src_configure() {
@@ -39,6 +39,10 @@ src_configure() {
 
 pkg_postinst() {
 	if use persist ; then
+		if use selinux || use pam; then
+			ewarn "persist and pam is untested with selinux - It probably won't work."
+		fi
+
 		ewarn "The persist/timestamp feature is disabled by default upstream."
 		ewarn "It may not be as secure as on OpenBSD where proper kernel support exists."
 	fi

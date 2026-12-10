@@ -1,14 +1,14 @@
 BDEPEND=>=dev-vcs/git-1.8.2.1[curl]
 DEFINED_PHASES=compile install postinst prepare unpack
-DEPEND=media-libs/fontconfig x11-libs/libX11 x11-libs/libxcb x11-libs/libXinerama desktop? ( x11-terms/st x11-misc/dmenu x11-apps/xhidecursor x11-apps/parte x11-apps/xset x11-misc/hsetroot media-gfx/nsxiv media-gfx/maim media-video/mpv net-news/newsboat sys-process/htop media-sound/alsa-utils mail-client/neomutt net-p2p/transmission app-editors/neovim x11-apps/sx x11-apps/xrandr x11-misc/xclip x11-misc/xdotool ) x11-base/xorg-proto
+DEPEND=media-libs/fontconfig x11-libs/libX11 x11-libs/libxcb x11-libs/libXinerama !libinput? ( x11-drivers/xf86-input-keyboard x11-drivers/xf86-input-mouse ) desktop? ( x11-terms/st x11-misc/dmenu x11-apps/xhidecursor x11-apps/parte x11-apps/xset x11-misc/hsetroot media-gfx/nsxiv media-gfx/maim media-video/mpv net-news/newsboat sys-process/htop media-sound/alsa-utils mail-client/neomutt net-p2p/transmission app-editors/neovim x11-apps/sx x11-apps/xrandr x11-misc/xclip x11-misc/xdotool ) x11-base/xorg-proto
 DESCRIPTION=a dynamic window manager for X11
 EAPI=8
 HOMEPAGE=https://dwm.suckless.org/
 INHERIT=savedconfig toolchain-funcs git-r3
-IUSE=desktop savedconfig
+IUSE=desktop +libinput savedconfig
 LICENSE=MIT
 PROPERTIES=live
-RDEPEND=media-libs/fontconfig x11-libs/libX11 x11-libs/libxcb x11-libs/libXinerama desktop? ( x11-terms/st x11-misc/dmenu x11-apps/xhidecursor x11-apps/parte x11-apps/xset x11-misc/hsetroot media-gfx/nsxiv media-gfx/maim media-video/mpv net-news/newsboat sys-process/htop media-sound/alsa-utils mail-client/neomutt net-p2p/transmission app-editors/neovim x11-apps/sx x11-apps/xrandr x11-misc/xclip x11-misc/xdotool )
+RDEPEND=media-libs/fontconfig x11-libs/libX11 x11-libs/libxcb x11-libs/libXinerama !libinput? ( x11-drivers/xf86-input-keyboard x11-drivers/xf86-input-mouse ) desktop? ( x11-terms/st x11-misc/dmenu x11-apps/xhidecursor x11-apps/parte x11-apps/xset x11-misc/hsetroot media-gfx/nsxiv media-gfx/maim media-video/mpv net-news/newsboat sys-process/htop media-sound/alsa-utils mail-client/neomutt net-p2p/transmission app-editors/neovim x11-apps/sx x11-apps/xrandr x11-misc/xclip x11-misc/xdotool )
 SLOT=0
-_eclasses_=portability	3c2334cdfbb30bc4b33c85164fe832bf	savedconfig	b9131abe556ad2ea96c01b06d658d363	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	git-r3	e6c2f983e006e805160436c75a0c1562
-_md5_=7b46555063507130c44b7deeee324376
+_eclasses_=git-r3	989af4eb6ad3debdfcccb7cdedf6fd39	portability	3c2334cdfbb30bc4b33c85164fe832bf	savedconfig	b9131abe556ad2ea96c01b06d658d363	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_md5_=785308de654a399012cda2aa5562c971
