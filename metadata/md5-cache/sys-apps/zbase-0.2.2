@@ -1,0 +1,13 @@
+BDEPEND=selinux? ( sys-libs/libselinux ) login? ( !sys-apps/shadow[login] ) su? ( !sys-apps/shadow[su] !sys-apps/util-linux[su] ) static? ( virtual/libcrypt[static-libs] ) init? ( !sys-apps/sysvinit )
+DEFINED_PHASES=compile install
+DESCRIPTION=Suckless linux base utils
+EAPI=8
+HOMEPAGE=https://git.suckless.org/zbase/file/README.html https://git.adamsucks.me/zbase/about
+IUSE=+init +su static login selinux
+KEYWORDS=amd64
+LICENSE=MIT
+REQUIRED_USE=|| ( init su login )
+RESTRICT=mirror
+SLOT=0
+SRC_URI=https://git.adamsucks.me/zbase/snapshot/zbase-0.2.2.tar.xz
+_md5_=e4a04f38be0f350024e12d6e4119070a
