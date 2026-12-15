@@ -12,7 +12,7 @@ RESTRICT="mirror"
 
 SRC_URI="https://git.adamsucks.me/${PN}/snapshot/${PN}-${PV}.tar.xz"
 KEYWORDS="amd64"
-IUSE="+init +su static login selinux"
+IUSE="+init +su static login selinux split-usr"
 REQUIRED_USE="|| ( init su login )"
 
 LICENSE="MIT"
@@ -52,15 +52,20 @@ src_compile() {
 }
 
 src_install() {
+	local p=/usr
+	if use split-usr; then
+		p=/
+	fi
+
 	local man1="" man8=""
 	use init && man8+="killall5.8 getty.8 halt.8 "
 	use init && man1+="respawn.1 "
 	use su && man1+="su.1 "
 	use login && man1+="login.1 "
 
-	emake BIN="$(zbase_bin)" MAN8="${man8}" MAN1="${man1}" DESTDIR="${D}" PREFIX=/usr install
+	emake BIN="$(zbase_bin)" MAN8="${man8}" MAN1="${man1}" DESTDIR="${D}" PREFIX=${p} install
 
 	if use su; then
-		fperms 4755 /usr/bin/su
+		fperms 4755 /bin/su
 	fi
 }
