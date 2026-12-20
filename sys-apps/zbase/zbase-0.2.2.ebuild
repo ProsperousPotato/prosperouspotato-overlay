@@ -66,6 +66,6 @@ src_install() {
 	emake BIN="$(zbase_bin)" MAN8="${man8}" MAN1="${man1}" DESTDIR="${D}" PREFIX=${p} install
 
 	if use su; then
-		fperms 4755 /bin/su
+		fperms 4755 ${p}/bin/su
 	fi
 }

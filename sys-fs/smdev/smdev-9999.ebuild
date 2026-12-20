@@ -35,6 +35,7 @@ DEPEND="
 	acct-group/floppy
 	acct-group/input
 	acct-group/kmem
+	acct-group/netdev
 	acct-group/render
 	acct-group/sgx
 	acct-group/tape
